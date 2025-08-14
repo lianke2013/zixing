@@ -1,0 +1,12 @@
+.container {
+  padding: 20px;
+}
+.banner {
+  height: 200px;
+  background: #f5f5f5;
+  margin-bottom: 20px;
+}
+.nav {
+  display: flex;
+  justify-content: space-around;
+}

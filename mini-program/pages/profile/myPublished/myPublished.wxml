@@ -1,0 +1,97 @@
+<view class="container">
+  <!-- 身份验证 -->
+  <view wx:if="{{!authenticated}}" class="auth-container">
+    <view class="auth-title">身份验证</view>
+    <view class="auth-description">请输入初始密码以访问发布的内容</view>
+    <input 
+      class="password-input" 
+      password 
+      type="number" 
+      placeholder="请输入8位初始密码" 
+      value="{{password}}"
+      bindinput="onPasswordInput"
+    />
+    <view class="auth-buttons">
+      <button class="auth-btn" bindtap="goBack">返回</button>
+      <button 
+        class="auth-btn primary" 
+        bindtap="confirmPassword"
+        disabled="{{password.length !== 8}}"
+      >
+        确认
+      </button>
+    </view>
+  </view>
+
+  <!-- 已验证 -->
+  <view wx:else class="content-container">
+    <!-- 发布新活动按钮 -->
+    <view class="publish-section">
+      <button class="publish-btn" bindtap="publishNewEvent">
+        <icon type="add" size="20" color="#00bfff" />
+        <text>发布活动</text>
+      </button>
+    </view>
+
+    <!-- 发布的赛事列表 -->
+    <view class="events-section">
+      <view class="section-title">发布的赛事</view>
+      <view 
+        wx:if="{{publishedEvents.length === 0}}" 
+        class="no-events"
+      >
+        暂无发布的赛事
+      </view>
+      
+      <view 
+        wx:if="{{publishedEvents.length > 0}}" 
+        class="event-item" 
+        wx:for="{{publishedEvents}}" 
+        wx:key="id"
+      >
+        <image class="event-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="event-info">
+          <view class="event-name">{{item.name}}</view>
+          <view class="event-publish-time">发布时间：{{item.publishTime}}</view>
+          <view class="event-status" wx:if="{{item.status === '报名进行中'}}" style="color: #4caf50;">{{item.status}}</view>
+          <view class="event-status" wx:elif="{{item.status === '报名结束'}}" style="color: #ff9800;">{{item.status}}</view>
+          <view class="event-status" wx:else style="color: #9e9e9e;">{{item.status}}</view>
+          
+          <view class="event-groups">
+            <view 
+              class="group-item" 
+              wx:for="{{item.groups}}" 
+              wx:key="index"
+            >
+              {{item.name}}：{{item.registered}}/{{item.limit}}
+            </view>
+          </view>
+          
+          <view class="event-actions">
+            <button 
+              class="action-btn" 
+              bindtap="viewEventDetail"
+              data-id="{{item.id}}"
+            >
+              查看
+            </button>
+            <button 
+              wx:if="{{item.status === '报名进行中'}}"
+              class="action-btn close-btn" 
+              bindtap="closeEvent"
+              data-index="{{index}}"
+            >
+              关闭赛事
+            </button>
+            <button 
+              class="action-btn download-btn" 
+              bindtap="downloadQRCode"
+            >
+              下载二维码
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

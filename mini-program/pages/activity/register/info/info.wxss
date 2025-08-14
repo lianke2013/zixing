@@ -1,0 +1,230 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 180rpx;
+}
+
+.header {
+  background-color: white;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.activity-name {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.section {
+  background-color: white;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background-color: #00bfff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.counter-btn.disabled {
+  background-color: #cccccc;
+}
+
+.counter-value {
+  margin: 0 30rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  min-width: 60rpx;
+  text-align: center;
+}
+
+.notice-btn {
+  background-color: #f0f0f0;
+  padding: 20rpx;
+  text-align: center;
+  border-radius: 8rpx;
+  color: #00bfff;
+  font-size: 28rpx;
+}
+
+.no-participant {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.participants-list {
+  margin-bottom: 20rpx;
+}
+
+.participant-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  margin-bottom: 15rpx;
+}
+
+.participant-info {
+  flex: 1;
+}
+
+.participant-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+.participant-details {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.delete-btn {
+  color: #ff4d4f;
+  font-size: 26rpx;
+}
+
+.add-btn {
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.fee-section {
+  background-color: white;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.fee-info {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 30rpx;
+}
+
+.fee-amount {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff4d4f;
+  margin-left: 10rpx;
+}
+
+.footer-buttons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background-color: white;
+  padding: 20rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.footer-btn {
+  flex: 1;
+  margin: 0 10rpx;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+}
+
+.footer-btn.cancel {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.footer-btn.submit {
+  background-color: #00bfff;
+  color: white;
+}
+
+.footer-btn.disabled {
+  background-color: #cccccc;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background-color: white;
+  width: 80%;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+}
+
+.modal-btn {
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}

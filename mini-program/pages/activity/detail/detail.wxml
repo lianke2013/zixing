@@ -1,0 +1,98 @@
+<view class="container">
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="wx.navigateBack">
+    <icon type="arrow-left" size="20"></icon>
+  </view>
+
+  <!-- 图片轮播 -->
+  <swiper 
+    class="image-swiper" 
+    indicator-dots 
+    autoplay 
+    interval="5000" 
+    duration="1000"
+    bindchange="onImageChange"
+  >
+    <swiper-item wx:for="{{activity.images}}" wx:key="index">
+      <image src="{{item}}" class="swiper-image" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 赛事基本信息 -->
+  <view class="section">
+    <view class="activity-name">{{activity.name}}</view>
+    <view class="activity-status">{{activity.status}}</view>
+    <view class="activity-info">
+      <view class="info-item">
+        <text class="label">主办方：</text>
+        <text>{{activity.organizer}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">集合点：</text>
+        <text>{{activity.meetingPoint}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">时间：</text>
+        <text>{{activity.time}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">报名时间：</text>
+        <text>{{activity.registrationTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 赛事组别 -->
+  <view class="section">
+    <view class="section-title">赛事组别</view>
+    <scroll-view class="groups-scroll" scroll-x>
+      <view class="group-item" wx:for="{{groups}}" wx:key="id">
+        <view class="group-name">{{item.name}}</view>
+        <view class="group-distance">{{item.distance}}</view>
+        <view class="group-condition">报名条件：{{item.condition}}</view>
+        <view class="group-limit">人数：{{item.registered}}/{{item.limit}}</view>
+        <view class="group-fee">报名费：¥{{item.fee}}</view>
+        <button class="group-register-btn" bindtap="registerNow">立即报名</button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 赛事详情 -->
+  <view class="section">
+    <view class="section-title">赛事详情</view>
+    <view class="activity-description">
+      {{activity.description}}
+    </view>
+    <view class="detail-images">
+      <image 
+        wx:for="{{detailImages}}" 
+        wx:key="index" 
+        src="{{item}}" 
+        class="detail-image" 
+        mode="widthFix" 
+      />
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-buttons">
+    <button class="footer-btn" bindtap="navigate">导航</button>
+    <button class="footer-btn" open-type="share">分享</button>
+    <button class="footer-btn" bindtap="showContactModal">联系主办方</button>
+    <button class="footer-btn primary" bindtap="registerNow">立即报名</button>
+  </view>
+
+  <!-- 联系主办方弹窗 -->
+  <view class="modal" wx:if="{{showContactModal}}">
+    <view class="modal-content">
+      <view class="modal-title">联系主办方</view>
+      <view class="contact-info">
+        联系电话：{{organizerPhone}}
+      </view>
+      <view class="modal-buttons">
+        <button class="modal-btn" bindtap="hideContactModal">取消</button>
+        <button class="modal-btn primary" bindtap="callOrganizer">拨打</button>
+      </view>
+    </view>
+  </view>
+</view>

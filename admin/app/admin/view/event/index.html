@@ -1,0 +1,183 @@
+{extend name="layout/base" /}
+
+{block name="title"}赛事管理 - 赛事管理平台{/block}
+
+{block name="css"}
+<style>
+    .search-form {
+        padding: 15px;
+        background-color: #f8f8f8;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+    
+    .status-1 {
+        color: #52c41a;
+    }
+    
+    .status-2 {
+        color: #faad14;
+    }
+    
+    .status-3 {
+        color: #ff4d4f;
+    }
+</style>
+{/block}
+
+{block name="main"}
+<div class="layui-card">
+    <div class="layui-card-header">
+        赛事管理
+        <button class="layui-btn layui-btn-sm layui-btn-normal pull-right" onclick="window.location.href='{:url('admin/event/add')}'">
+            <i class="layui-icon">&#xe608;</i> 添加赛事
+        </button>
+    </div>
+    <div class="layui-card-body">
+        <!-- 搜索表单 -->
+        <form class="search-form layui-form">
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <label class="layui-form-label">赛事名称</label>
+                    <div class="layui-input-inline">
+                        <input type="text" name="name" placeholder="请输入赛事名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <label class="layui-form-label">赛事状态</label>
+                    <div class="layui-input-inline">
+                        <select name="status">
+                            <option value="">全部状态</option>
+                            <option value="1">进行中</option>
+                            <option value="2">已结束</option>
+                            <option value="3">已关闭</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <button class="layui-btn" lay-submit lay-filter="search">搜索</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+        
+        <!-- 数据表格 -->
+        <table class="layui-hide" id="eventTable" lay-filter="eventTable"></table>
+    </div>
+</div>
+{/block}
+
+{block name="script"}
+<script type="text/html" id="toolbarDemo">
+  <div class="layui-btn-container">
+    <button class="layui-btn layui-btn-sm" lay-event="add">添加</button>
+  </div>
+</script>
+
+<script type="text/html" id="statusTpl">
+  {{#  if(d.status == 1){ }}
+    <span class="status-1">进行中</span>
+  {{#  } else if(d.status == 2){ }}
+    <span class="status-2">已结束</span>
+  {{#  } else { }}
+    <span class="status-3">已关闭</span>
+  {{#  } }}
+</script>
+
+<script type="text/html" id="barDemo">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-xs layui-btn-normal" lay-event="groups">组别</a>
+  {{#  if(d.status != 2){ }}
+  <a class="layui-btn layui-btn-xs layui-btn-danger btn-delete" lay-event="del">删除</a>
+  {{#  } }}
+</script>
+
+<script type="text/html" id="progressTpl">
+  <div class="layui-progress layui-progress-big" lay-showpercent="true" lay-filter="progress-{{d.id}}">
+    <div class="layui-progress-bar" lay-percent="{{ Math.round(d.participants/d.max_participants*100) }}%"></div>
+  </div>
+</script>
+
+<script>
+layui.use(['table', 'form'], function(){
+    var table = layui.table;
+    var form = layui.form;
+    
+    // 渲染表格
+    table.render({
+        elem: '#eventTable',
+        url: '{:url("admin/event/getList")}',
+        toolbar: '#toolbarDemo',
+        cols: [[
+            {field: 'id', title: 'ID', width: 80, sort: true},
+            {field: 'name', title: '赛事名称', minWidth: 200},
+            {field: 'start_time', title: '赛事时间', minWidth: 160},
+            {field: 'registration_start', title: '报名时间', minWidth: 160},
+            {field: 'participants', title: '报名人数', width: 120, sort: true},
+            {field: 'max_participants', title: '最大人数', width: 100},
+            {title: '报名进度', width: 150, templet: '#progressTpl'},
+            {field: 'status', title: '状态', width: 100, templet: '#statusTpl'},
+            {title: '操作', width: 180, align: 'center', toolbar: '#barDemo'}
+        ]],
+        page: true,
+        limit: 15,
+        limits: [10, 15, 30, 50],
+        done: function(res, curr, count) {
+            // 渲染进度条
+            layui.each(res.data, function(index, item) {
+                layui.element.render('progress', 'progress-' + item.id);
+            });
+        }
+    });
+    
+    // 头部工具栏事件
+    table.on('toolbar(eventTable)', function(obj){
+        switch(obj.event){
+            case 'add':
+                window.location.href = '{:url("admin/event/add")}';
+                break;
+        }
+    });
+    
+    // 表格行工具栏事件
+    table.on('tool(eventTable)', function(obj){
+        var data = obj.data;
+        
+        switch(obj.event){
+            case 'del':
+                layer.confirm('确定要删除该赛事吗？', function(index){
+                    $.post('{:url("admin/event/delete")}', {id: data.id}, function(res) {
+                        if (res.code === 0) {
+                            layer.msg(res.msg, {icon: 1}, function() {
+                                obj.del();
+                            });
+                        } else {
+                            layer.msg(res.msg, {icon: 2});
+                        }
+                    });
+                    layer.close(index);
+                });
+                break;
+            case 'edit':
+                window.location.href = '{:url("admin/event/edit", ["id" => "__id__"])}'.replace('__id__', data.id);
+                break;
+            case 'groups':
+                window.location.href = '{:url("admin/event/groups", ["event_id" => "__event_id__"])}'.replace('__event_id__', data.id);
+                break;
+        }
+    });
+    
+    // 搜索表单提交
+    form.on('submit(search)', function(data){
+        // 重新加载表格数据
+        table.reload('eventTable', {
+            where: data.field,
+            page: {
+                curr: 1
+            }
+        });
+        return false;
+    });
+});
+</script>
+{/block}

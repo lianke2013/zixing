@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-container">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="搜索赛事名称" 
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+      />
+      <icon wx:if="{{searchText}}" type="clear" size="18" bindtap="clearSearchText" />
+    </view>
+  </view>
+
+  <!-- 赛事列表 -->
+  <view class="activities-container">
+    <view 
+      wx:if="{{filteredActivities.length === 0}}" 
+      class="no-data"
+    >
+      <text>暂无赛事数据</text>
+    </view>
+    <view wx:else class="activities-list">
+      未搜到相关数据
+    </view>
+
+    <view 
+      wx:if="{{filteredActivities.length > 0}}"
+      wx:for="{{filteredActivities}}" 
+      wx:key="id"
+      class="activity-item"
+    >
+      <image class="activity-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="activity-info">
+        <view class="activity-name">{{item.name}}</view>
+        <view class="activity-time">时间：{{item.time}}</view>
+        <view class="activity-reg-time">报名时间：{{item.registrationTime}}</view>
+        <view class="activity-fee">最低报名费：¥{{item.minFee}}</view>
+        <view class="activity-status" wx:if="{{item.status === '进行中'}}" style="color: green;">{{item.status}}</view>
+        <view class="activity-status" wx:else style="color: gray;">{{item.status}}</view>
+        <button 
+          class="register-btn" 
+          bindtap="navigateToDetail"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          disabled="{{item.status === '已结束'}}"
+        >
+          {{item.status === '已结束' ? '已结束' : '立即报名'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+.container {
+  padding: 20px;
+}
+.search-bar {
+  display: flex;
+  margin-bottom: 20px;
+}
+.search-bar input {
+  flex: 1;
+  margin-right: 10px;
+}

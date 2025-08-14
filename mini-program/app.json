@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/search/search",
+    "pages/message/message",
+    "pages/feedback/feedback",
+    "pages/payment/result/result",
+    "pages/about/about",
+    "pages/category/category",
+    "pages/activity/list/list",
+    "pages/activity/detail/detail",
+    "pages/login/login",
+    "pages/event/checkin/checkin",
+    "pages/profile/profile",
+    "pages/profile/myPublished/myPublished",
+    "pages/profile/myParticipated/myParticipated",
+    "pages/profile/myParticipated/detail/detail",
+    "pages/profile/myOrders/myOrders",
+    "pages/profile/myCertificates/myCertificates",
+    "pages/profile/personalInfo/personalInfo",
+    "pages/profile/settings/settings",
+    "pages/activity/register/group/group",
+    "pages/activity/register/info/info",
+    "pages/activity/register/participant/participant",
+    "pages/activity/register/result/result"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "赛事平台",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3cc51f",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/activity/list/list",
+        "iconPath": "images/icon_activity.png",
+        "selectedIconPath": "images/icon_activity_HL.png",
+        "text": "活动"
+      },
+      {
+        "pagePath": "pages/event/checkin/checkin",
+        "iconPath": "images/icon_event.png",
+        "selectedIconPath": "images/icon_event_HL.png",
+        "text": "赛事"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "images/icon_profile.png",
+        "selectedIconPath": "images/icon_profile_HL.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true
+}

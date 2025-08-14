@@ -1,0 +1,153 @@
+{extend name="layout/base" /}
+
+{block name="title"}后台首页 - 赛事管理平台{/block}
+
+{block name="css"}
+<style>
+    .layui-layout-admin .layui-header {
+        background: #0080ff;
+    }
+    
+    .layui-layout-admin .layui-logo {
+        background: #0066cc;
+    }
+    
+    .layui-nav .layui-nav-item a {
+        color: #fff;
+    }
+    
+    .layui-nav .layui-nav-item a:hover {
+        color: #fff;
+    }
+    
+    .layui-nav .layui-this:after {
+        background-color: #fff;
+    }
+</style>
+{/block}
+
+{block name="main"}
+<div class="layui-layout layui-layout-admin">
+    <!-- 头部区域 -->
+    <div class="layui-header">
+        <div class="layui-logo">
+            赛事管理平台
+        </div>
+        
+        <!-- 顶部导航 -->
+        <ul class="layui-nav layui-layout-left">
+            <li class="layui-nav-item layui-this"><a href="javascript:;">控制台</a></li>
+            <li class="layui-nav-item"><a href="javascript:;">赛事管理</a></li>
+            <li class="layui-nav-item"><a href="javascript:;">用户管理</a></li>
+            <li class="layui-nav-item"><a href="javascript:;">数据统计</a></li>
+        </ul>
+        
+        <!-- 右侧菜单 -->
+        <ul class="layui-nav layui-layout-right">
+            <li class="layui-nav-item">
+                <a href="javascript:;">
+                    <img src="https://via.placeholder.com/40" class="layui-nav-img">
+                    管理员
+                </a>
+                <dl class="layui-nav-child">
+                    <dd><a href="{:url('admin/index/userinfo')}">基本资料</a></dd>
+                    <dd><a href="{:url('admin/login/logout')}">退出登录</a></dd>
+                </dl>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- 左侧导航 -->
+    <div class="layui-side layui-bg-black">
+        <div class="layui-side-scroll">
+            <!-- 左侧导航区域 -->
+            <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                <li class="layui-nav-item layui-nav-itemed">
+                    <a class="" href="javascript:;">控制台</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;" data-url="{:url('admin/index/console')}" class="layui-this">首页</a></dd>
+                    </dl>
+                </li>
+                <li class="layui-nav-item">
+                    <a href="javascript:;">赛事管理</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;" data-url="">赛事列表</a></dd>
+                        <dd><a href="javascript:;" data-url="">报名管理</a></dd>
+                        <dd><a href="javascript:;" data-url="">成绩管理</a></dd>
+                        <dd><a href="javascript:;" data-url="">证书管理</a></dd>
+                    </dl>
+                </li>
+                <li class="layui-nav-item">
+                    <a href="javascript:;">用户管理</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;" data-url="">参赛用户</a></dd>
+                        <dd><a href="javascript:;" data-url="">工作人员</a></dd>
+                        <dd><a href="javascript:;" data-url="">俱乐部管理</a></dd>
+                    </dl>
+                </li>
+                <li class="layui-nav-item">
+                    <a href="javascript:;">数据统计</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;" data-url="">报名统计</a></dd>
+                        <dd><a href="javascript:;" data-url="">签到统计</a></dd>
+                        <dd><a href="javascript:;" data-url="">财务统计</a></dd>
+                    </dl>
+                </li>
+                <li class="layui-nav-item">
+                    <a href="javascript:;">系统设置</a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;" data-url="">基本设置</a></dd>
+                        <dd><a href="javascript:;" data-url="">权限管理</a></dd>
+                        <dd><a href="javascript:;" data-url="">角色管理</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 页面标签 -->
+    <div class="layui-tab layui-tab-brief" lay-filter="docDemoTabBrief" lay-allowclose="true">
+        <ul class="layui-tab-title">
+            <li class="layui-this">首页</li>
+        </ul>
+        <div class="layui-tab-content">
+            <div class="layui-tab-item layui-show">
+                <iframe src="{:url('admin/index/console')}" frameborder="0" class="admin-iframe"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+
+{block name="script"}
+<script>
+layui.use(['element', 'layer'], function(){
+    var element = layui.element;
+    var layer = layui.layer;
+    var $ = layui.$;
+    
+    // 监听导航点击
+    element.on('nav(test)', function(elem){
+        var url = elem.children('a').attr('data-url');
+        var title = elem.text().trim();
+        
+        if(url){
+            // 添加tab
+            element.tabAdd('docDemoTabBrief', {
+                title: title,
+                content: '<iframe src="'+url+'" frameborder="0" class="admin-iframe"></iframe>',
+                id: url
+            });
+            // 切换到该tab
+            element.tabChange('docDemoTabBrief', url);
+        }
+    });
+    
+    // 监听tab切换
+    element.on('tab(docDemoTabBrief)', function(data){
+        var index = data.index;
+        console.log('切换到第'+ index +'个标签');
+    });
+});
+</script>
+{/block}

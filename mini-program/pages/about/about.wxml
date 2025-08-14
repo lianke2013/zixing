@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="title">关于我们</view>
+  <view class="content">
+    <text>这里是关于我们的小程序介绍和联系方式。</text>
+  </view>
+</view>

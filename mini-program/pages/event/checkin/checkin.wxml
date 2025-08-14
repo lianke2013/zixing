@@ -1,0 +1,93 @@
+<view class="container">
+  <!-- 未登录提示 -->
+  <view wx:if="{{!hasLogin}}" class="login-prompt">
+    <view class="prompt-text">请先登录</view>
+    <button class="login-btn" bindtap="goToLogin">去登录</button>
+  </view>
+
+  <!-- 无赛事提示 -->
+  <view wx:elif="{{!hasEvent}}" class="no-event">
+    <image class="no-event-image" src="/images/no_event.png" mode="aspectFit" />
+    <view class="no-event-text">暂无赛事</view>
+  </view>
+
+  <!-- 赛事信息 -->
+  <view wx:else class="event-container">
+    <!-- 赛事名称 -->
+    <view class="event-name">{{event.name}}</view>
+    
+    <!-- 地图区域（模拟） -->
+    <view class="map-container">
+      <view class="map-placeholder">
+        <text>地图区域</text>
+        <view class="checkin-point start-point">起点</view>
+        <view class="checkin-point end-point">终点</view>
+        <view class="user-location">您的位置</view>
+      </view>
+    </view>
+    
+    <!-- 参赛信息 -->
+    <view class="participant-info">
+      <view class="info-item">
+        <text class="label">姓名：</text>
+        <text>{{event.participant.name}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">组别：</text>
+        <text>{{event.participant.group}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">团队：</text>
+        <text>{{event.participant.team}}</text>
+      </view>
+    </view>
+    
+    <!-- 打卡记录按钮 -->
+    <view class="records-section">
+      <button class="records-btn" bindtap="showCheckinRecords">
+        打卡记录
+      </button>
+    </view>
+    
+    <!-- 签到/打卡按钮 -->
+    <view class="checkin-buttons">
+      <button class="checkin-btn start-btn" bindtap="startCheckin">开始签到</button>
+      <button class="checkin-btn end-btn" bindtap="endCheckin">结束打卡</button>
+    </view>
+  </view>
+
+  <!-- 打卡记录弹窗 -->
+  <view class="modal" wx:if="{{showRecords}}">
+    <view class="modal-content">
+      <view class="modal-title">打卡记录</view>
+      <view wx:if="{{checkinRecords.length === 0}}" class="no-records">
+        暂无打卡记录
+      </view>
+      <view wx:else class="records-list">
+        <view 
+          class="record-item" 
+          wx:for="{{checkinRecords}}" 
+          wx:key="index"
+        >
+          <view class="record-time">{{item.time}}</view>
+          <view class="record-location">{{item.location}}</view>
+        </view>
+      </view>
+      <button class="close-btn" bindtap="hideCheckinRecords">关闭</button>
+    </view>
+  </view>
+
+  <!-- 位置授权弹窗 -->
+  <view class="modal" wx:if="{{showLocationModal}}">
+    <view class="modal-content">
+      <view class="modal-title">位置授权</view>
+      <view class="modal-text">
+        为了正常使用签到功能，需要获取您的位置信息，请选择"使用小程序时和离开后"允许位置权限。
+      </view>
+      <view class="modal-buttons">
+        <button class="modal-btn" bindtap="denyLocation">拒绝</button>
+        <button class="modal-btn primary" bindtap="authorizeLocation">允许</button>
+      </view>
+    </view>
+  </view>
+</view>

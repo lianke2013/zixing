@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+    <view class="user-details">
+      <view class="nickname">{{userInfo.nickname}}</view>
+      <button 
+        wx:if="{{!hasLogin}}" 
+        class="login-btn" 
+        bindtap="goToLogin"
+      >
+        点击登录
+      </button>
+      <button 
+        wx:else 
+        class="logout-btn" 
+        bindtap="logout"
+      >
+        退出登录
+      </button>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view 
+      class="menu-item" 
+      wx:for="{{menuItems}}" 
+      wx:key="id"
+      bindtap="onMenuItemTap"
+      data-id="{{item.id}}"
+      data-url="{{item.url}}"
+    >
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit" />
+      <text class="menu-title">{{item.title}}</text>
+      <icon class="arrow" type="arrow-right" size="16" color="#ccc" />
+    </view>
+  </view>
+</view>

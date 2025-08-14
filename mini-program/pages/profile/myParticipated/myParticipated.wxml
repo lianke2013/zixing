@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="header">
+    <view class="title">我参与的</view>
+  </view>
+
+  <view wx:if="{{participatedActivities.length === 0}}" class="no-data">
+    暂无参与的赛事
+  </view>
+
+  <view wx:else class="activities-container">
+    <view 
+      wx:for="{{participatedActivities}}" 
+      wx:key="id"
+      class="activity-item"
+      bindtap="navigateToDetail"
+      data-id="{{item.id}}"
+    >
+      <image class="activity-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="activity-info">
+        <view class="activity-name">{{item.name}}</view>
+        <view class="activity-time">时间：{{item.time}}</view>
+        <view class="activity-reg-time">报名时间：{{item.registrationTime}}</view>
+        <view class="activity-group">组别：{{item.group}}</view>
+        <view class="activity-status" style="color: {{item.statusColor}};">{{item.status}}</view>
+      </view>
+    </view>
+  </view>
+</view>

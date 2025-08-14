@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="header">
+    <view class="title">选择组别</view>
+    <view class="activity-name">{{activityName}}</view>
+  </view>
+
+  <view class="groups-container">
+    <view 
+      wx:for="{{groups}}" 
+      wx:key="id"
+      class="group-item {{item.isFull ? 'disabled' : ''}}"
+    >
+      <view class="group-info">
+        <view class="group-name">{{item.name}}</view>
+        <view class="group-distance">{{item.distance}}</view>
+        <view class="group-condition">报名条件：{{item.condition}}</view>
+        <view class="group-limit">人数：{{item.registered}}/{{item.limit}}</view>
+        <view class="group-fee">报名费：¥{{item.fee}}</view>
+      </view>
+      <button 
+        class="register-btn {{item.isFull ? 'disabled' : ''}}" 
+        bindtap="selectGroup"
+        data-id="{{item.id}}"
+        data-full="{{item.isFull}}"
+        disabled="{{item.isFull}}"
+      >
+        {{item.isFull ? '人员已满' : '立即报名'}}
+      </button>
+    </view>
+  </view>
+</view>

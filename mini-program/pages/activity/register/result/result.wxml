@@ -1,0 +1,19 @@
+<view class="container">
+  <!-- 支付成功 -->
+  <view wx:if="{{isSuccess}}" class="result-content success">
+    <icon type="success" size="80" color="#52c41a"></icon>
+    <view class="result-title">报名成功</view>
+    <view class="result-message">您可以去我的 -- 我参与的查看</view>
+    <button class="result-btn" bindtap="viewMyParticipated">去查看</button>
+    <view class="countdown">{{countdown}}秒后自动跳转</view>
+  </view>
+
+  <!-- 支付失败 -->
+  <view wx:else class="result-content fail">
+    <icon type="warn" size="80" color="#ff4d4f"></icon>
+    <view class="result-title">支付失败</view>
+    <view class="result-message">请检查您的支付设置或稍后重试</view>
+    <button class="result-btn" bindtap="retryPayment">重新缴费</button>
+    <view class="countdown">{{countdown}}秒后自动跳转</view>
+  </view>
+</view>

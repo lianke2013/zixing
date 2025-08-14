@@ -1,0 +1,118 @@
+/* 全局样式 */
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #333;
+    background-color: #f2f2f2;
+}
+
+/* iframe样式 */
+.admin-iframe {
+    width: 100%;
+    height: calc(100vh - 120px);
+    border: 0;
+}
+
+/* 表格操作按钮 */
+.table-actions a {
+    margin-right: 5px;
+}
+
+/* 表单样式 */
+.layui-form-label {
+    width: 120px;
+}
+
+.layui-input-block {
+    margin-left: 150px;
+}
+
+/* 搜索表单 */
+.search-form {
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* 数据表格 */
+.layui-table th {
+    font-weight: bold;
+    background-color: #f2f2f2;
+}
+
+/* 状态标签 */
+.status-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #fff;
+}
+
+.status-tag.success {
+    background-color: #52c41a;
+}
+
+.status-tag.warning {
+    background-color: #faad14;
+}
+
+.status-tag.danger {
+    background-color: #ff4d4f;
+}
+
+.status-tag.info {
+    background-color: #1890ff;
+}
+
+/* 图片预览 */
+.image-preview {
+    max-width: 100px;
+    max-height: 100px;
+    cursor: pointer;
+}
+
+/* 间距工具类 */
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* 文本对齐 */
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* 颜色工具类 */
+.text-danger {
+    color: #ff4d4f;
+}
+
+.text-success {
+    color: #52c41a;
+}
+
+.text-warning {
+    color: #faad14;
+}
+
+.text-info {
+    color: #1890ff;
+}

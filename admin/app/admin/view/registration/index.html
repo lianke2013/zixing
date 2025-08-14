@@ -1,0 +1,155 @@
+{extend name="layout/base" /}
+
+{block name="title"}报名管理 - 赛事管理平台{/block}
+
+{block name="css"}
+<style>
+    .search-form {
+        padding: 15px;
+        background-color: #f8f8f8;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+    
+    .status-1 {
+        color: #52c41a;
+    }
+    
+    .status-2 {
+        color: #ff4d4f;
+    }
+    
+    .status-3 {
+        color: #faad14;
+    }
+</style>
+{/block}
+
+{block name="main"}
+<div class="layui-card">
+    <div class="layui-card-header">
+        报名管理
+        <button class="layui-btn layui-btn-sm layui-btn-normal pull-right btn-export" data-url="{:url('admin/registration/export')}">
+            <i class="layui-icon">&#xe67d;</i> 导出Excel
+        </button>
+    </div>
+    <div class="layui-card-body">
+        <!-- 搜索表单 -->
+        <form class="search-form layui-form">
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <label class="layui-form-label">赛事名称</label>
+                    <div class="layui-input-inline">
+                        <input type="text" name="event_name" placeholder="请输入赛事名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <label class="layui-form-label">报名状态</label>
+                    <div class="layui-input-inline">
+                        <select name="status">
+                            <option value="">全部状态</option>
+                            <option value="1">已支付</option>
+                            <option value="2">已取消</option>
+                            <option value="3">待支付</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <button class="layui-btn" lay-submit lay-filter="search">搜索</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+        
+        <!-- 数据表格 -->
+        <table class="layui-hide" id="registrationTable" lay-filter="registrationTable"></table>
+    </div>
+</div>
+{/block}
+
+{block name="script"}
+<script type="text/html" id="statusTpl">
+  {{#  if(d.status == 1){ }}
+    <span class="status-1">已支付</span>
+  {{#  } else if(d.status == 2){ }}
+    <span class="status-2">已取消</span>
+  {{#  } else { }}
+    <span class="status-3">待支付</span>
+  {{#  } }}
+</script>
+
+<script type="text/html" id="barDemo">
+  <a class="layui-btn layui-btn-xs" lay-event="detail">详情</a>
+  {{#  if(d.status == 1){ }}
+  <a class="layui-btn layui-btn-xs layui-btn-normal" lay-event="audit" data-status="2">取消报名</a>
+  {{#  } }}
+</script>
+
+<script>
+layui.use(['table', 'form'], function(){
+    var table = layui.table;
+    var form = layui.form;
+    
+    // 渲染表格
+    table.render({
+        elem: '#registrationTable',
+        url: '{:url("admin/registration/getList")}',
+        cols: [[
+            {field: 'id', title: 'ID', width: 80, sort: true},
+            {field: 'event_name', title: '赛事名称', minWidth: 150},
+            {field: 'group_name', title: '组别', width: 120},
+            {field: 'user_name', title: '姓名', width: 100},
+            {field: 'phone', title: '手机号', width: 120},
+            {field: 'id_card', title: '身份证号', width: 180},
+            {field: 'registration_time', title: '报名时间', minWidth: 160},
+            {field: 'fee', title: '费用(元)', width: 100},
+            {field: 'status', title: '状态', width: 100, templet: '#statusTpl'},
+            {title: '操作', width: 180, align: 'center', toolbar: '#barDemo'}
+        ]],
+        page: true,
+        limit: 15,
+        limits: [10, 15, 30, 50]
+    });
+    
+    // 表格行工具栏事件
+    table.on('tool(registrationTable)', function(obj){
+        var data = obj.data;
+        
+        switch(obj.event){
+            case 'detail':
+                window.location.href = '{:url("admin/registration/detail", ["id" => "__id__"])}'.replace('__id__', data.id);
+                break;
+            case 'audit':
+                var status = $(this).data('status');
+                var title = status == 2 ? '确定要取消该报名吗？' : '确定要审核通过吗？';
+                
+                layer.confirm(title, function(index){
+                    $.post('{:url("admin/registration/audit")}', {id: data.id, status: status}, function(res) {
+                        if (res.code === 0) {
+                            layer.msg(res.msg, {icon: 1}, function() {
+                                table.reload('registrationTable');
+                            });
+                        } else {
+                            layer.msg(res.msg, {icon: 2});
+                        }
+                    });
+                    layer.close(index);
+                });
+                break;
+        }
+    });
+    
+    // 搜索表单提交
+    form.on('submit(search)', function(data){
+        // 重新加载表格数据
+        table.reload('registrationTable', {
+            where: data.field,
+            page: {
+                curr: 1
+            }
+        });
+        return false;
+    });
+});
+</script>
+{/block}

@@ -1,0 +1,5 @@
+<view class="container">
+  <view class="result-icon">{{status === 'success' ? '✓' : '✗'}}</view>
+  <view class="result-text">{{status === 'success' ? '支付成功' : '支付失败'}}</view>
+  <button bindtap="handleBack">返回</button>
+</view>

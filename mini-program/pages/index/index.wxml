@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="banner">活动推荐</view>
+  <view class="nav">
+    <navigator url="/pages/activity/list">活动列表</navigator>
+    <navigator url="/pages/category">分类浏览</navigator>
+  </view>
+</view>

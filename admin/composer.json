@@ -1,0 +1,44 @@
+{
+    "name": "zixing/sports-admin",
+    "description": "综合性体育赛事服务平台后台管理系统",
+    "type": "project",
+    "keywords": [
+        "sports",
+        "赛事管理",
+        "马拉松",
+        "活动管理"
+    ],
+    "homepage": "https://github.com/yourname/zixing/",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "Developer",
+            "email": "developer@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.2.5",
+        "topthink/framework": "^8.0",
+        "topthink/think-orm": "^3.0",
+        "topthink/think-multi-app": "^1.0",
+        "topthink/think-view": "^2.0",
+        "topthink/think-captcha": "^3.0"
+    },
+    "require-dev": {
+        "symfony/var-dumper": "^4.2",
+        "topthink/think-trace": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/"
+        },
+        "psr-0": {
+            "": "extend/"
+        }
+    },
+    "config": {
+        "preferred-install": "dist",
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

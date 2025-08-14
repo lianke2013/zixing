@@ -1,0 +1,139 @@
+<view class="container">
+  <view class="header">
+    <view class="title">人员管理</view>
+    <view class="subtitle">请选择{{requiredCount}}名报名人</view>
+  </view>
+
+  <!-- 添加新报名人按钮 -->
+  <view class="add-new" bindtap="showAddForm">
+    <icon type="plus" size="20"></icon>
+    <text>新增报名人</text>
+  </view>
+
+  <!-- 报名人列表 -->
+  <view class="participants-list">
+    <view 
+      wx:for="{{participants}}" 
+      wx:key="id"
+      class="participant-item {{selectedParticipants.includes(item.id) ? 'selected' : ''}}"
+      bindtap="selectParticipant"
+      data-id="{{item.id}}"
+    >
+      <view class="checkbox">
+        <icon wx:if="{{selectedParticipants.includes(item.id)}}" type="success" color="#00bfff" size="20"></icon>
+      </view>
+      <view class="participant-info">
+        <view class="participant-name">{{item.name}}</view>
+        <view class="participant-details">
+          <text>{{item.gender === 'male' ? '男' : '女'}}</text>
+          <text> | {{item.phone}}</text>
+          <text> | {{item.idCard}}</text>
+        </view>
+        <view class="participant-emergency">
+          紧急联系人：{{item.emergencyContact}} ({{item.emergencyPhone}})
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-buttons">
+    <button class="footer-btn cancel" bindtap="wx.navigateBack">返回</button>
+    <button 
+      class="footer-btn confirm {{selectedParticipants.length !== requiredCount ? 'disabled' : ''}}" 
+      bindtap="confirmSelection"
+      disabled="{{selectedParticipants.length !== requiredCount}}"
+    >
+      确认选择 ({{selectedParticipants.length}}/{{requiredCount}})
+    </button>
+  </view>
+
+  <!-- 添加报名人表单弹窗 -->
+  <view class="modal" wx:if="{{showAddForm}}">
+    <view class="modal-content">
+      <view class="modal-title">添加报名人</view>
+      <view class="modal-body">
+        <view class="form-item">
+          <view class="form-label">姓名</view>
+          <input 
+            class="form-input {{errors.name ? 'error' : ''}}" 
+            placeholder="请输入真实姓名" 
+            value="{{newParticipant.name}}"
+            bindinput="onInput"
+            data-field="name"
+          />
+          <view class="error-msg" wx:if="{{errors.name}}">{{errors.name}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">性别</view>
+          <radio-group class="radio-group" bindchange="onGenderChange">
+            <label class="radio">
+              <radio value="male" checked="{{newParticipant.gender === 'male'}}" />男
+            </label>
+            <label class="radio">
+              <radio value="female" checked="{{newParticipant.gender === 'female'}}" />女
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">手机号</view>
+          <input 
+            class="form-input {{errors.phone ? 'error' : ''}}" 
+            placeholder="请输入手机号" 
+            value="{{newParticipant.phone}}"
+            bindinput="onInput"
+            data-field="phone"
+            type="number"
+            maxlength="11"
+          />
+          <view class="error-msg" wx:if="{{errors.phone}}">{{errors.phone}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">身份证号</view>
+          <input 
+            class="form-input {{errors.idCard ? 'error' : ''}}" 
+            placeholder="请输入18位身份证号" 
+            value="{{newParticipant.idCard}}"
+            bindinput="onInput"
+            data-field="idCard"
+            maxlength="18"
+          />
+          <view class="error-msg" wx:if="{{errors.idCard}}">{{errors.idCard}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">紧急联系人</view>
+          <input 
+            class="form-input {{errors.emergencyContact ? 'error' : ''}}" 
+            placeholder="请输入紧急联系人姓名" 
+            value="{{newParticipant.emergencyContact}}"
+            bindinput="onInput"
+            data-field="emergencyContact"
+          />
+          <view class="error-msg" wx:if="{{errors.emergencyContact}}">{{errors.emergencyContact}}</view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">紧急联系人电话</view>
+          <input 
+            class="form-input {{errors.emergencyPhone ? 'error' : ''}}" 
+            placeholder="请输入紧急联系人电话" 
+            value="{{newParticipant.emergencyPhone}}"
+            bindinput="onInput"
+            data-field="emergencyPhone"
+            type="number"
+            maxlength="11"
+          />
+          <view class="error-msg" wx:if="{{errors.emergencyPhone}}">{{errors.emergencyPhone}}</view>
+        </view>
+      </view>
+      <view class="modal-buttons">
+        <button class="modal-btn cancel" bindtap="hideAddForm">取消</button>
+        <button class="modal-btn confirm" bindtap="saveParticipant">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

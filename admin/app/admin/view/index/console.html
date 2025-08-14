@@ -1,0 +1,228 @@
+{extend name="layout/base" /}
+
+{block name="title"}控制台 - 赛事管理平台{/block}
+
+{block name="css"}
+<style>
+    .console-container {
+        padding: 20px;
+    }
+    
+    .layui-card {
+        margin-bottom: 20px;
+    }
+    
+    .statistic-card {
+        text-align: center;
+        padding: 20px 0;
+    }
+    
+    .statistic-number {
+        font-size: 36px;
+        font-weight: bold;
+        color: #0080ff;
+        margin: 10px 0;
+    }
+    
+    .statistic-title {
+        font-size: 16px;
+        color: #666;
+    }
+    
+    .chart-container {
+        height: 400px;
+        padding: 20px;
+    }
+    
+    .recent-activity {
+        padding: 20px;
+    }
+    
+    .activity-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-title {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .activity-time {
+        color: #999;
+        font-size: 12px;
+    }
+</style>
+{/block}
+
+{block name="main"}
+<div class="console-container">
+    <!-- 统计卡片 -->
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-md3">
+            <div class="layui-card">
+                <div class="layui-card-body statistic-card">
+                    <div class="statistic-number">25</div>
+                    <div class="statistic-title">进行中赛事</div>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="layui-card">
+                <div class="layui-card-body statistic-card">
+                    <div class="statistic-number">1,230</div>
+                    <div class="statistic-title">今日报名人数</div>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="layui-card">
+                <div class="layui-card-body statistic-card">
+                    <div class="statistic-number">86</div>
+                    <div class="statistic-title">今日签到人数</div>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="layui-card">
+                <div class="layui-card-body statistic-card">
+                    <div class="statistic-number">¥25,860</div>
+                    <div class="statistic-title">今日收入</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 图表区域 -->
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-md8">
+            <div class="layui-card">
+                <div class="layui-card-header">赛事报名趋势</div>
+                <div class="layui-card-body chart-container">
+                    <div id="registrationChart" style="width: 100%; height: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md4">
+            <div class="layui-card">
+                <div class="layui-card-header">赛事类型分布</div>
+                <div class="layui-card-body chart-container">
+                    <div id="typeChart" style="width: 100%; height: 100%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 最近活动 -->
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-md12">
+            <div class="layui-card">
+                <div class="layui-card-header">最近活动</div>
+                <div class="layui-card-body recent-activity">
+                    <div class="activity-item">
+                        <div class="activity-title">北京马拉松报名即将截止</div>
+                        <div class="activity-desc">2023北京马拉松报名将于明天截止，请及时处理相关报名信息</div>
+                        <div class="activity-time">2023-09-25 14:30</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-title">新增赛事发布申请</div>
+                        <div class="activity-desc">上海半程马拉松申请发布，请审核相关资料</div>
+                        <div class="activity-time">2023-09-25 10:15</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-title">系统维护通知</div>
+                        <div class="activity-desc">系统将于今晚00:00-02:00进行维护升级</div>
+                        <div class="activity-time">2023-09-24 18:45</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/block}
+
+{block name="script"}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+<script>
+layui.use(['element'], function(){
+    var element = layui.element;
+    var $ = layui.$;
+    
+    // 报名趋势图
+    var registrationChart = echarts.init(document.getElementById('registrationChart'));
+    var registrationOption = {
+        tooltip: {
+            trigger: 'axis'
+        },
+        xAxis: {
+            type: 'category',
+            data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+        },
+        yAxis: {
+            type: 'value'
+        },
+        series: [{
+            data: [120, 200, 150, 80, 70, 110, 130],
+            type: 'line',
+            smooth: true
+        }]
+    };
+    registrationChart.setOption(registrationOption);
+    
+    // 赛事类型分布图
+    var typeChart = echarts.init(document.getElementById('typeChart'));
+    var typeOption = {
+        tooltip: {
+            trigger: 'item'
+        },
+        legend: {
+            top: '5%',
+            left: 'center'
+        },
+        series: [{
+            name: '赛事类型',
+            type: 'pie',
+            radius: ['40%', '70%'],
+            avoidLabelOverlap: false,
+            itemStyle: {
+                borderRadius: 10,
+                borderColor: '#fff',
+                borderWidth: 2
+            },
+            label: {
+                show: false,
+                position: 'center'
+            },
+            emphasis: {
+                label: {
+                    show: true,
+                    fontSize: '18',
+                    fontWeight: 'bold'
+                }
+            },
+            labelLine: {
+                show: false
+            },
+            data: [
+                {value: 1048, name: '马拉松'},
+                {value: 735, name: '越野跑'},
+                {value: 580, name: '徒步'},
+                {value: 484, name: '自行车'},
+                {value: 300, name: '铁人三项'}
+            ]
+        }]
+    };
+    typeChart.setOption(typeOption);
+    
+    // 窗口大小改变时重置图表大小
+    window.addEventListener('resize', function() {
+        registrationChart.resize();
+        typeChart.resize();
+    });
+});
+</script>
+{/block}

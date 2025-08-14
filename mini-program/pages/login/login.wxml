@@ -1,0 +1,3 @@
+<view class="container">
+  <button bindtap="handleWechatLogin" type="primary" open-type="getPhoneNumber">微信登录</button>
+</view>

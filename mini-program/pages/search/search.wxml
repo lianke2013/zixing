@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索活动/内容" bindinput="handleInput" />
+    <button bindtap="handleSearch">搜索</button>
+  </view>
+  <view class="result-list">
+    <!-- 搜索结果列表 -->
+  </view>
+</view>
